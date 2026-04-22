@@ -1,0 +1,16 @@
+azure_dbt_snowflake_project:
+  outputs:
+    dev:
+      account: "{{ env_var('DBT_ACCOUNT', 'THA75189-NAGARRO_PARTNER') }}"
+      database: "{{ env_var('DBT_DATABASE', 'AIRLINES_DEMO') }}"
+      private_key: "{{ env_var('DBT_PRIVATE_KEY') }}"
+      role: "{{ env_var('DBT_ROLE', 'SYSADMIN') }}"
+      schema: "{{ env_var('DBT_SCHEMA', 'STAGING') }}"
+      threads: 1
+      type: snowflake
+      user: "POWERBI_SVC_USER"
+      warehouse: "{{ env_var('DBT_WAREHOUSE', 'SAJAL_FIJI_WH') }}"
+  target: dev
+
+
+

@@ -1,0 +1,27 @@
+{{
+    config(
+        alias='PLT_ROUTE_PROFITABILITY_MONTHLY'
+    )
+}}
+
+SELECT
+    f.*,
+    CASE
+        WHEN COALESCE(f.PROFIT_MARGIN_PCT, 0) < 5  THEN 'HIGH_RISK'
+        WHEN COALESCE(f.PROFIT_MARGIN_PCT, 0) < 12 THEN 'WATCH'
+        ELSE 'HEALTHY'
+    END AS PROFIT_ALERT_FLAG,
+
+    CASE
+        WHEN COALESCE(f.OTP_PCT, 0) < 75 THEN 'AT_RISK'
+        WHEN COALESCE(f.OTP_PCT, 0) < 85 THEN 'WATCH'
+        ELSE 'STABLE'
+    END AS OTP_RISK_FLAG,
+
+    CASE
+        WHEN COALESCE(f.REV_VS_BUDGET_PCT, 0) >  2 THEN 'ABOVE_BUDGET'
+        WHEN COALESCE(f.REV_VS_BUDGET_PCT, 0) < -2 THEN 'BELOW_BUDGET'
+        ELSE 'ON_BUDGET'
+    END AS BUDGET_STATUS
+
+FROM {{ source('gold', 'fact_route_finance_monthly') }} f

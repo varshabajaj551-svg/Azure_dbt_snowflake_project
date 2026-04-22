@@ -1,0 +1,4 @@
+models:
+  - name: PLATINUM
+    config:
+      materialized: table

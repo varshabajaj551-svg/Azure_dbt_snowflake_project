@@ -1,0 +1,22 @@
+version: 2
+
+sources:
+  - name: gold
+    database: "{{ env_var('DBT_DATABASE', 'AIRLINES_DEMO') }}"
+    schema: GOLD
+    tables:
+      # Fiji legacy tables
+      - name: FIJI_CREW
+      - name: FIJI_FORWARD_SALES
+      - name: FIJI_MAINTENANCE
+      - name: FIJI_OTP
+      - name: FIJI_ROUTE_PROFITABILITY
+      # Airline Demo gold tables (used in testing project)
+      - name: fact_flight_operations
+      - name: fact_route_finance_monthly
+      - name: fact_booking_snapshot
+      - name: fact_maintenance_event
+      - name: fact_crew_roster_daily
+      - name: fact_crew_monthly_summary
+      - name: fact_customer_incident
+      - name: fact_catering_flight
